@@ -1,0 +1,14 @@
+# Dependencies & build output
+site/node_modules/
+site/dist/
+
+# Generated runtime media & large binaries (host on Cloudflare Pages / R2, not Git)
+site/public/media/
+site/public/data/
+
+# Local verification artifacts & Python cache
+review/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

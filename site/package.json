@@ -1,0 +1,23 @@
+{
+  "name": "compute-girls-stickers-site",
+  "private": true,
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "author": "XTer (XTerStudio)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "client-zip": "^2.5.0",
+    "preact": "^10.25.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

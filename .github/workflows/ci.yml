@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  site-and-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: site
+        run: npm run typecheck
+
+      - name: Build static bundle
+        working-directory: site
+        run: npm run build
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate catalog integrity when present
+        run: |
+          if [ -f site/public/data/catalog.json ]; then
+            python -m pip install --quiet pillow
+            python scripts/build_catalog.py --out-dir site/public --check
+          else
+            python -m py_compile scripts/build_catalog.py
+            echo "No committed catalog.json in repo (media hosted externally); script syntax verified."
+          fi
